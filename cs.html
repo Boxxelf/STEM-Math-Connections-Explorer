@@ -73,6 +73,11 @@
                     <strong>Full calculus concept map:</strong>
                     The default graph-based visualization supports zoom and pan so you can explore prerequisites and connections across the calculus topics.
                 </li>
+                <li>
+                    <strong>Read node colors:</strong>
+                    Use the legend in the bottom-left corner of the concept map to interpret node colors.
+                    Blue is Calculus I, green is Calculus II, and after you select CS topics, red glow marks connected topics, opaque gray marks prerequisite-only topics, and faded gray marks topics with no connection to your selection.
+                </li>
             </ol>
             <div class="instructions-actions">
                 <button type="button" id="instructions-dismiss" class="primary-btn">Start Exploring</button>
@@ -150,6 +155,31 @@
 
                 <div id="chart-panel" class="chart-panel">
                     <svg id="chart"></svg>
+                    <div id="graph-legend" class="graph-legend" aria-label="Map node colors">
+                        <p class="graph-legend__title">Node colors</p>
+                        <ul class="graph-legend__list">
+                            <li class="graph-legend__item">
+                                <span class="graph-legend__swatch graph-legend__swatch--calc-i" aria-hidden="true"></span>
+                                <span>Calculus I</span>
+                            </li>
+                            <li class="graph-legend__item">
+                                <span class="graph-legend__swatch graph-legend__swatch--calc-ii" aria-hidden="true"></span>
+                                <span>Calculus II</span>
+                            </li>
+                            <li class="graph-legend__item">
+                                <span class="graph-legend__swatch graph-legend__swatch--connected" aria-hidden="true"></span>
+                                <span>Connected to selected CS topics</span>
+                            </li>
+                            <li class="graph-legend__item">
+                                <span class="graph-legend__swatch graph-legend__swatch--prereq-only" aria-hidden="true"></span>
+                                <span>Prerequisite-only connections to selected CS topics</span>
+                            </li>
+                            <li class="graph-legend__item">
+                                <span class="graph-legend__swatch graph-legend__swatch--unconnected" aria-hidden="true"></span>
+                                <span>No connection to selected CS topics</span>
+                            </li>
+                        </ul>
+                    </div>
                 </div>
             </div>
         </div>

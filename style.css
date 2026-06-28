@@ -879,6 +879,87 @@ body.app-with-topbar .main-content {
 .chart-panel {
     flex: 1;
     min-height: 0;
+    position: relative;
+}
+
+.graph-legend {
+    position: absolute;
+    left: 12px;
+    bottom: 12px;
+    z-index: 2;
+    max-width: min(280px, calc(100% - 24px));
+    padding: 10px 12px;
+    border-radius: 8px;
+    background: rgba(255, 255, 255, 0.92);
+    border: 1px solid #e2e8f0;
+    box-shadow: 0 2px 10px rgba(15, 23, 42, 0.12);
+    pointer-events: none;
+    font-size: 0.72rem;
+    line-height: 1.35;
+    color: #334155;
+}
+
+.graph-legend__title {
+    margin: 0 0 6px;
+    font-size: 0.68rem;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: #64748b;
+}
+
+.graph-legend__list {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.graph-legend__item {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 5px;
+}
+
+.graph-legend__item:last-child {
+    margin-bottom: 0;
+}
+
+.graph-legend__swatch {
+    flex-shrink: 0;
+    width: 14px;
+    height: 14px;
+    border-radius: 50%;
+    border: 2px solid #fff;
+    box-shadow: 0 1px 2px rgba(15, 23, 42, 0.15);
+}
+
+.graph-legend__swatch--calc-i {
+    background: radial-gradient(circle at 35% 35%, #5DADE2, #2874A6);
+}
+
+.graph-legend__swatch--calc-ii {
+    background: radial-gradient(circle at 35% 35%, #82E0AA, #239B56);
+}
+
+.graph-legend__swatch--connected {
+    background: radial-gradient(circle at 35% 35%, #5DADE2, #2874A6);
+    border-color: #ff4d4f;
+    box-shadow: 0 0 8px rgba(255, 77, 79, 0.75);
+}
+
+.graph-legend__swatch--prereq-only {
+    background: #94a3b8;
+    border-color: #fff;
+    box-shadow: none;
+}
+
+.graph-legend__swatch--unconnected {
+    background: #94a3b8;
+    border-color: #fff;
+    opacity: 0.15;
+    filter: grayscale(100%);
+    box-shadow: none;
 }
 
 /* Rationale Display (in right sidebar) */
@@ -1306,6 +1387,29 @@ html.theme-dark .chart-container {
     background-color: #21262d;
     border-color: #30363d;
     box-shadow: 0 2px 12px rgba(0, 0, 0, 0.35);
+}
+
+html.theme-dark .graph-legend {
+    background: rgba(33, 38, 45, 0.94);
+    border-color: #444c56;
+    color: #adbac7;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.35);
+}
+
+html.theme-dark .graph-legend__title {
+    color: #8b949e;
+}
+
+html.theme-dark .graph-legend__swatch {
+    border-color: #21262d;
+}
+
+html.theme-dark .graph-legend__swatch--prereq-only {
+    background: #6b7280;
+}
+
+html.theme-dark .graph-legend__swatch--unconnected {
+    background: #6b7280;
 }
 
 html.theme-dark .view-tabs {
