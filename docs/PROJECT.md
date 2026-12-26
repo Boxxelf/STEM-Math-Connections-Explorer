@@ -2,7 +2,7 @@
 
 An interactive web application that visualizes how **Calculus** topics connect to domain-specific courses in **Computer Science** and **Mechanical Engineering**. Users can explore prerequisite relationships, filter by course or topic, and read rationales explaining why each calculus concept matters for their chosen field.
 
-Updated March 20, 2026
+Updated December 26, 2026
 
 ---
 
@@ -106,7 +106,8 @@ After a few minutes, your site will be live at:
 ├── docs/                   # Project, deployment, and update notes
 │   └── PROJECT.md          # This file
 ├── resources/              # Reference CSV exports & Mermaid sources (not loaded by the web app)
-│   ├── MechE-Calc connections_030626/
+│   ├── MechE-Calc connections_122126/   # current ME tables (downloads)
+│   ├── MechE-Calc connections_030626/   # superseded March 2026 tables
 │   └── All_Computer_Science_Topics*.mmd
 ├── index.html              # Home: pick CS or ME
 ├── cs.html                 # CS–Calculus explorer
@@ -121,6 +122,7 @@ After a few minutes, your site will be live at:
 ├── Calculus topic list-Table 1.csv
 ├── CS topic lists-Table 1.csv   # CS topics
 ├── ME topic lists.csv           # ME topics
+├── import_excel.py              # Rebuild all CSV/JSON data from the Excel workbooks
 └── … (utility scripts and additional source CSVs at repo root)
 ```
 
@@ -128,6 +130,7 @@ After a few minutes, your site will be live at:
 
 ## Related Documentation
 
+- [UPDATE_NOTES_2026-12-26.md](./UPDATE_NOTES_2026-12-26.md) — December 2026 data refresh (five ME courses) and Excel import
 - [UPDATE_NOTES_2026-03-20.md](./UPDATE_NOTES_2026-03-20.md) — March 20, 2026 Mechanical Engineering track (MechE tables & rationales)
 - [UPDATE_NOTES0125.md](./UPDATE_NOTES0125.md) — January 2026 update notes
 - [UPDATE_NOTES1201.md](./UPDATE_NOTES1201.md) — December 2024 update notes

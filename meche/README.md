@@ -1,9 +1,6 @@
-# Calculus Connections Explorer — Mechanical Engineering (placeholder)
+# Calculus Connections Explorer — Mechanical Engineering
 
-This folder is the **Mechanical Engineering** variant of the explorer. It uses the same calculus concept map topology as the main (CS) site (`graph_data_meche.json`), with ME courses and topics from `ME topic lists.csv` (Dynamics and Fluid Mechanics). Written rationales under each node’s `rationales` object are populated from `resources/MechE-Calc connections_030626/Dynamics-Calc-Table 1.csv` and `Fluids-Calc-Table 1.csv` (calculus topic → ME topic → rationale); keep these in sync when you update the CSVs.
+This folder is the **Mechanical Engineering** variant of the explorer. It uses the same calculus concept map topology as the main (CS) site (`graph_data_meche.json`), with ME courses and topics from `ME topic lists.csv`: Control Systems, Dynamics, Fluid Mechanics, Heat Transfer, and Mechanics of Materials.
 
-- **Local:** open `index.html` from this folder, or serve the repo root and go to `/meche/`.
-- **GitHub Pages:**  
-  https://boxxelf.github.io/Calculus-Connections-Explorer-Update0215/meche/
-
-To refresh rationales after editing the connection tables, merge the CSV rows into `graph_data_meche.json` again (each entry: `cs_topic` = ME topic name, `rationale` = text), matching calculus topics to node `label` values.
+- **Local:** serve the repo root and go to `/meche/`.
+- **To refresh the data:** run `import_excel.py` (repo root) on the MechE workbook. It rebuilds the topic list, the rationales in `graph_data_meche.json`, and the downloadable tables under `resources/`. See `docs/UPDATE_NOTES_2026-12-26.md`.

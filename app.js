@@ -862,7 +862,7 @@ document.addEventListener('DOMContentLoaded', () => {
             // Calculus I - Derivatives
             9: { // Motivating the need for the derivative and introducing the derivative concept -> Der1
                 topicCode: 'Der1',
-                topicName: 'Introduction to derivatives',
+                topicName: 'The derivative as a limit',
                 course: 'Calculus I',
                 coreIdea: 'Derivatives'
             },
