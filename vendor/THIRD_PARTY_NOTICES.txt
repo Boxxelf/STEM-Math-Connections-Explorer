@@ -4,3 +4,8 @@ Third-party assets vendored for offline use (iOS app and local runs without CDN)
 - KaTeX 0.16.9 — https://katex.org/ — MIT License
 
 Source files were obtained from https://www.jsdelivr.com/package/npm/katex and https://d3js.org/d3.v7.min.js .
+
+Fonts (vendor/fonts, latin subsets from the @fontsource-variable npm packages):
+
+- Newsreader — https://github.com/productiontype/Newsreader — SIL Open Font License 1.1
+- Hanken Grotesk — https://github.com/marcologous/hanken-grotesk — SIL Open Font License 1.1
