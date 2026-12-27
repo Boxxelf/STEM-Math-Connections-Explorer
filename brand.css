@@ -1,0 +1,159 @@
+/* Shared by every page: brand fonts, colours and the site header. */
+
+/* Open-licensed stand-ins for the ETS brand fonts (Speckless, Beausite Classic). */
+@font-face {
+    font-family: "Newsreader";
+    src: url("vendor/fonts/newsreader-latin-opsz-normal.woff2") format("woff2");
+    font-weight: 200 800;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: "Hanken Grotesk";
+    src: url("vendor/fonts/hanken-grotesk-latin-wght-normal.woff2") format("woff2");
+    font-weight: 100 900;
+    font-display: swap;
+}
+
+:root {
+    --midnight: #1a212b;
+    --teal: #103d4b;
+    --cyan: #4dd3fe;
+    --eggshell: #f2e9d8;
+    --eggshell-soft: rgba(242, 233, 216, 0.8);
+    --rule: rgba(242, 233, 216, 0.55);
+
+    --serif: "Speckless", "Newsreader", Georgia, serif;
+    --sans: "Beausite Classic", "Hanken Grotesk", system-ui, sans-serif;
+    --display: clamp(2.5rem, 1.6rem + 3.2vw, 4rem);
+
+    --gutter: clamp(20px, 7.5vw, 108px);
+    --inset: clamp(0px, 4.9vw, 70px);
+    --section: clamp(72px, 10vw, 128px);
+}
+
+/* Header */
+.top,
+.top * {
+    box-sizing: border-box;
+}
+
+.top a {
+    color: inherit;
+    text-decoration: none;
+}
+
+.top {
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    background: var(--midnight);
+    color: var(--eggshell);
+    font-family: var(--sans);
+    font-size: 16px;
+    line-height: 1.4;
+}
+
+.top__bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+    min-height: 66px;
+    padding: 10px 24px;
+}
+
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    font-weight: 600;
+    line-height: 1.2;
+}
+
+.brand img {
+    width: auto;
+    height: 44px;
+}
+
+.brand span {
+    padding-left: 16px;
+    border-left: 1px solid var(--rule);
+}
+
+.nav {
+    display: flex;
+    gap: 28px;
+    font-size: 0.875rem;
+}
+
+.nav a {
+    padding-block: 6px;
+    white-space: nowrap;
+    border-bottom: 1px solid transparent;
+}
+
+.nav a:hover,
+.nav a[aria-current] {
+    border-color: var(--cyan);
+}
+
+.menu-btn {
+    display: none;
+    padding: 12px;
+    margin-right: -12px;
+    border: 0;
+    background: none;
+    color: inherit;
+    cursor: pointer;
+}
+
+.menu-btn svg {
+    display: block;
+}
+
+.top__actions {
+    display: flex;
+    gap: 12px;
+}
+
+@media (max-width: 1100px) {
+    .js .menu-btn {
+        display: block;
+    }
+
+    .js .nav {
+        display: none;
+        position: absolute;
+        inset: 100% 0 auto;
+        flex-direction: column;
+        gap: 0;
+        padding: 8px 24px 24px;
+        background: var(--midnight);
+        font-size: 1.125rem;
+    }
+
+    .js .nav.is-open {
+        display: flex;
+    }
+
+    .js .nav a {
+        padding-block: 14px;
+        border-bottom-color: rgba(242, 233, 216, 0.2);
+    }
+
+    .js .nav a[aria-current] {
+        border-color: var(--cyan);
+    }
+
+    html:not(.js) .top__bar,
+    html:not(.js) .nav {
+        flex-wrap: wrap;
+    }
+}
+
+@media (max-width: 420px) {
+    .brand span {
+        font-size: 0.875rem;
+    }
+}

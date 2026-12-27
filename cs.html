@@ -6,6 +6,7 @@
     <title>Computer Science mapping — STEM–Math Connections Explorer</title>
     <script>
         (function () {
+            document.documentElement.classList.add('js');
             try {
                 var t = localStorage.getItem('cce-theme');
                 var dark = t === 'dark' || (!t && window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches);
@@ -13,30 +14,36 @@
             } catch (e) { /* ignore */ }
         })();
     </script>
+    <link rel="stylesheet" href="brand.css">
     <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="explorer.css">
     <!-- KaTeX for LaTeX rendering (bundled for offline / iOS WKWebView) -->
     <link rel="stylesheet" href="vendor/katex/katex.min.css">
     <script defer src="vendor/katex/katex.min.js"></script>
     <script defer src="vendor/katex/contrib/auto-render.min.js"></script>
 </head>
 <body class="app-with-topbar">
-    <header class="app-top-bar" role="banner">
-        <div class="app-top-bar-inner app-top-bar-inner--stacked">
-            <div class="app-top-bar-row-site">
-                <a href="index.html" class="app-top-bar-brand">STEM–Math Connections Explorer</a>
-                <div class="app-top-bar-actions">
-                    <button type="button" id="theme-toggle" class="theme-toggle" aria-pressed="false" title="Toggle dark mode">Dark</button>
-                    <button type="button" id="instructions-open" class="instructions-button">Instructions</button>
-                </div>
+    <header class="top app-top-bar">
+        <div class="top__bar">
+            <a href="index.html" class="brand">
+                <img src="logos/ETS_Research_Institute-light.png" alt="ETS Research Institute" width="480" height="252">
+                <span>STEM–Math Connections Explorer</span>
+            </a>
+            <div class="top__actions">
+                <button type="button" id="theme-toggle" class="theme-toggle" aria-pressed="false" title="Toggle dark mode">Dark</button>
+                <button type="button" id="instructions-open" class="instructions-button">Instructions</button>
             </div>
-            <nav class="site-nav site-nav--compact" aria-label="Site">
-                <a href="index.html" class="site-nav__link">Home</a>
-                <a href="about.html" class="site-nav__link">About</a>
-                <a href="how-to-use.html" class="site-nav__link">How to Use</a>
-                <a href="methods.html" class="site-nav__link">Methods</a>
-                <a href="team.html" class="site-nav__link">Team</a>
-                <a href="dissemination.html" class="site-nav__link">Dissemination</a>
-                <a href="contact.html" class="site-nav__link">Contact</a>
+            <button type="button" class="menu-btn" aria-expanded="false" aria-controls="nav" aria-label="Menu">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M2 5h20M2 12h20M2 19h20"/></svg>
+            </button>
+            <nav class="nav" id="nav" aria-label="Primary">
+                <a href="index.html">Home</a>
+                <a href="about.html">About</a>
+                <a href="how-to-use.html">How to Use</a>
+                <a href="methods.html">Methods</a>
+                <a href="team.html">Team</a>
+                <a href="dissemination.html">Dissemination</a>
+                <a href="contact.html">Contact</a>
             </nav>
         </div>
     </header>
@@ -203,6 +210,7 @@
 
     <script src="vendor/d3.v7.min.js"></script>
     <script src="theme-toggle.js"></script>
+    <script src="site.js"></script>
     <script src="app.js?v=25"></script>
 </body>
 </html>

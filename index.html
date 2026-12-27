@@ -4,102 +4,179 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>STEM–Math Connections Explorer</title>
-    <script>
-        (function () {
-            try {
-                var t = localStorage.getItem('cce-theme');
-                var dark = t === 'dark' || (!t && window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches);
-                if (dark) document.documentElement.classList.add('theme-dark');
-            } catch (e) { /* ignore */ }
-        })();
-    </script>
-    <link rel="stylesheet" href="style.css">
+    <meta name="description" content="Explore how calculus ideas support advanced courses in undergraduate STEM programs.">
+    <script>document.documentElement.classList.add('js');</script>
+    <link rel="stylesheet" href="brand.css">
+    <link rel="stylesheet" href="site.css">
 </head>
-<body class="home-body site-landing">
-    <header class="site-header" role="banner">
-        <div class="site-header-inner">
-            <a href="index.html" class="site-brand" aria-current="page">STEM–Math Connections Explorer</a>
-            <nav class="site-nav" aria-label="Primary">
-                <a href="index.html" class="site-nav__link site-nav__link--current">Home</a>
-                <a href="about.html" class="site-nav__link">About</a>
-                <a href="how-to-use.html" class="site-nav__link">How to Use</a>
-                <a href="methods.html" class="site-nav__link">Methods</a>
-                <a href="team.html" class="site-nav__link">Team</a>
-                <a href="dissemination.html" class="site-nav__link">Dissemination</a>
-                <a href="contact.html" class="site-nav__link">Contact</a>
+<body>
+    <a class="skip-link" href="#main">Skip to main content</a>
+
+    <header class="top">
+        <div class="top__bar">
+            <a href="index.html" class="brand">
+                <img src="logos/ETS_Research_Institute-light.png" alt="ETS Research Institute" width="480" height="252">
+                <span>STEM–Math Connections Explorer</span>
+            </a>
+            <button type="button" class="menu-btn" aria-expanded="false" aria-controls="nav" aria-label="Menu">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M2 5h20M2 12h20M2 19h20"/></svg>
+            </button>
+            <nav class="nav" id="nav" aria-label="Primary">
+                <a href="index.html" aria-current="page">Home</a>
+                <a href="about.html">About</a>
+                <a href="how-to-use.html">How to Use</a>
+                <a href="methods.html">Methods</a>
+                <a href="team.html">Team</a>
+                <a href="dissemination.html">Dissemination</a>
+                <a href="contact.html">Contact</a>
             </nav>
-            <div class="site-header-actions">
-                <button type="button" id="theme-toggle" class="theme-toggle" aria-pressed="false" title="Toggle dark mode">Dark</button>
-            </div>
         </div>
     </header>
 
-    <section class="site-hero site-hero--with-image site-hero--home" aria-labelledby="home-hero-title">
-        <div class="site-hero-inner">
-            <h1 id="home-hero-title">Mapping How Calculus Connects to Degree Pathways</h1>
-            <p class="site-hero-lead">
-                Explore how calculus ideas support advanced courses in undergraduate STEM programs.
-            </p>
-        </div>
-    </section>
+    <main id="main">
+        <section class="hero" aria-labelledby="hero-title">
+            <img class="hero__image" src="images/web/home.jpg" alt="" width="2000" height="1333" fetchpriority="high">
+            <div class="wrap">
+                <div class="hero__text">
+                    <h1 id="hero-title" class="display">Mapping How Calculus Connects to Degree Pathways</h1>
+                    <p class="lead">Explore how calculus ideas support advanced courses in undergraduate STEM programs.</p>
+                    <div class="actions">
+                        <a href="#mappings" class="btn btn--primary">Explore the mappings</a>
+                    </div>
+                </div>
+            </div>
+        </section>
 
-    <main class="site-main site-main--landing site-main--home" id="main">
-        <div class="home-blocks">
-            <section class="home-block home-block--explore" aria-labelledby="sec-explore">
-                <h2 id="sec-explore">Explore the Degree Mappings</h2>
-                <p class="home-block__lead">
-                    See interactive visualizations showing how calculus topics connect to advanced courses in <strong>Computer Science</strong> and <strong>Mechanical Engineering</strong>. Filter by course, topic, or discipline to understand which ideas matter most and where gaps emerge.
-                </p>
-                <div class="home-panels" role="navigation" aria-label="Degree mapping tools">
-                    <a href="cs.html" class="home-card home-card--cs">
-                        <img class="home-card-image" src="images/156870954_l.jpg" alt="Person writing math notation on a whiteboard" loading="lazy">
-                        <span class="home-card-label">Computer Science</span>
-                        <span class="home-card-title">CS ↔ Calculus</span>
-                        <p class="home-card-desc">
-                            Select CS areas to see related calculus topics, connection strength, and written rationales.
-                        </p>
-                        <span class="home-card-cta">Explore the Computer Science mapping →</span>
+        <section class="strip" aria-labelledby="strip-title">
+            <div class="wrap">
+                <div>
+                    <p class="eyebrow">How to use</p>
+                    <h2 id="strip-title" class="strip__title">Interpreting the maps, use cases, and limitations</h2>
+                </div>
+                <a href="how-to-use.html" class="btn">Read the guide</a>
+            </div>
+        </section>
+
+        <section class="section" id="mappings" aria-labelledby="mappings-title">
+            <div class="wrap">
+                <div class="section__head">
+                    <p class="eyebrow">Degree mappings</p>
+                    <h2 id="mappings-title" class="display">Explore the Degree Mappings</h2>
+                    <p class="lead">See interactive visualizations showing how calculus topics connect to advanced courses in Computer Science and Mechanical Engineering. Filter by course, topic, or discipline to understand which ideas matter most and where gaps emerge.</p>
+                </div>
+
+                <div class="teasers">
+                    <a href="cs.html" class="teaser">
+                        <img class="teaser__image" src="images/web/cs.jpg" alt="" width="1600" height="844" loading="lazy">
+                        <div class="teaser__text">
+                            <p class="eyebrow">Computer Science</p>
+                            <h3>CS ↔ Calculus</h3>
+                            <p>Select CS areas to see related calculus topics, connection strength, and written rationales.</p>
+                            <span class="btn">Explore the Computer Science mapping</span>
+                        </div>
                     </a>
-
-                    <a href="meche/index.html" class="home-card home-card--me">
-                        <img class="home-card-image" src="images/methods.jpg" alt="Computer workstation with code visualizations" loading="lazy">
-                        <span class="home-card-label">Mechanical Engineering</span>
-                        <span class="home-card-title">MechE ↔ Calculus</span>
-                        <p class="home-card-desc">
-                            Select topics from control systems, dynamics, fluid mechanics, heat transfer, or mechanics of materials to see linked calculus ideas and discipline-specific rationales.
-                        </p>
-                        <span class="home-card-cta">Explore the Mechanical Engineering mapping →</span>
+                    <a href="meche/index.html" class="teaser">
+                        <img class="teaser__image" src="images/web/meche.jpg" alt="" width="1600" height="656" loading="lazy">
+                        <div class="teaser__text">
+                            <p class="eyebrow">Mechanical Engineering</p>
+                            <h3>MechE ↔ Calculus</h3>
+                            <p>Select topics from control systems, dynamics, fluid mechanics, heat transfer, or mechanics of materials to see linked calculus ideas and discipline-specific rationales.</p>
+                            <span class="btn">Explore the Mechanical Engineering mapping</span>
+                        </div>
                     </a>
                 </div>
-            </section>
 
-            <section class="home-block home-block--why" aria-labelledby="sec-why">
-                <h2 id="sec-why">Why this project exists</h2>
-                <p>
-                    <strong>Calculus</strong> is a required gateway for many students, yet its connections to later coursework are often unclear. This project makes those connections visible to support better <strong>curriculum design</strong>, <strong>advising</strong>, and <strong>student pathways</strong>.
-                </p>
-                <p>
-                    <a href="about.html" class="site-text-link">Read more about the project →</a>
-                </p>
-            </section>
-        </div>
+                <!-- Counts come from graph_data.json and meche/graph_data_meche.json; update them when the data changes. -->
+                <dl class="stats">
+                    <div>
+                        <dt>calculus topics from Calculus I and Calculus II</dt>
+                        <dd>65</dd>
+                    </div>
+                    <div>
+                        <dt>advanced courses: four in Computer Science, five in Mechanical Engineering</dt>
+                        <dd>9</dd>
+                    </div>
+                    <div>
+                        <dt>written rationales explaining how a calculus topic supports a course topic</dt>
+                        <dd>460</dd>
+                    </div>
+                </dl>
+            </div>
+        </section>
+
+        <section class="why" aria-labelledby="why-title">
+            <div class="wrap">
+                <div class="why__text">
+                    <h2 id="why-title">Why this project exists</h2>
+                    <p class="why__statement">Calculus is a required gateway for many students, yet its connections to later coursework are often unclear. This project makes those connections visible to support better curriculum design, advising, and student pathways.</p>
+                    <a href="about.html" class="btn btn--ink">Read more about the project</a>
+                </div>
+                <img src="images/web/why.jpg" alt="Person writing math notation on a whiteboard" width="1000" height="667" loading="lazy">
+            </div>
+        </section>
+
+        <section class="section" aria-labelledby="more-title">
+            <div class="wrap section__head">
+                <p class="eyebrow">The project</p>
+                <h2 id="more-title" class="display">Behind the mappings</h2>
+            </div>
+            <ul class="rows">
+                <li><a href="methods.html"><div class="wrap"><h3>Methods</h3><p>How calculus concepts and course topics were identified, mapped, and validated.</p></div></a></li>
+                <li><a href="team.html"><div class="wrap"><h3>Team</h3><p>The people involved in the work.</p></div></a></li>
+                <li><a href="dissemination.html"><div class="wrap"><h3>Dissemination</h3><p>Where the work has been shared.</p></div></a></li>
+            </ul>
+        </section>
     </main>
 
-    <footer class="site-footer" role="contentinfo">
-        <div class="site-footer-inner">
-            <div class="site-partner-logos" aria-label="Partner organizations">
-                <a href="https://www.ets.org/research.html" class="site-partner-logo site-partner-logo--primary" target="_blank" rel="noopener noreferrer">
-                    <img src="logos/ETS_Research_Institute.png" alt="ETS Research Institute" width="320" height="70" loading="lazy">
-                </a>
-                <a href="https://www.wested.org/" class="site-partner-logo site-partner-logo--sub" target="_blank" rel="noopener noreferrer">
-                    <img src="logos/logo-wested.png" alt="WestEd" width="140" height="32" loading="lazy">
-                </a>
+    <aside class="partners" aria-label="Partner organizations">
+        <div class="wrap">
+            <p>Project partners</p>
+            <a href="https://www.ets.org/research.html" target="_blank" rel="noopener noreferrer"><img src="logos/ETS_Research_Institute.png" alt="ETS Research Institute" width="2082" height="1091" style="height:64px" loading="lazy"></a>
+            <a href="https://www.wested.org/" target="_blank" rel="noopener noreferrer"><img src="logos/logo-wested.png" alt="WestEd" width="1000" height="163" style="height:28px" loading="lazy"></a>
+        </div>
+    </aside>
+
+    <footer class="foot">
+        <div class="wrap">
+            <div class="foot__cta">
+                <h2>Get in touch</h2>
+                <div>
+                    <p>Questions or feedback about the mappings? Contact the project team.</p>
+                    <a href="contact.html" class="btn btn--primary">Contact</a>
+                </div>
             </div>
-            <p class="site-footer-note">STEM–Math Connections Explorer</p>
-            <p class="site-footer-license">Hero images: <a href="https://www.123rf.com/license/standard/" class="site-footer-link" target="_blank" rel="noopener noreferrer">123RF Standard License</a></p>
+            <div class="foot__cols">
+                <div>
+                    <h3>Mappings</h3>
+                    <ul>
+                        <li><a href="cs.html">Computer Science</a></li>
+                        <li><a href="meche/index.html">Mechanical Engineering</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h3>Using the maps</h3>
+                    <ul>
+                        <li><a href="how-to-use.html">How to Use</a></li>
+                        <li><a href="methods.html">Methods</a></li>
+                        <li><a href="sources.html">Source materials</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h3>Project</h3>
+                    <ul>
+                        <li><a href="about.html">About</a></li>
+                        <li><a href="team.html">Team</a></li>
+                        <li><a href="dissemination.html">Dissemination</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="foot__note">
+                <p>STEM–Math Connections Explorer</p>
+                <p>Hero images: <a href="https://www.123rf.com/license/standard/" target="_blank" rel="noopener noreferrer">123RF Standard License</a></p>
+            </div>
         </div>
     </footer>
 
-    <script src="theme-toggle.js"></script>
+    <script src="site.js"></script>
 </body>
 </html>
