@@ -1,36 +1,4 @@
-/* Homepage, styled after ets.org. Loaded only by index.html; other pages still use style.css. */
-
-/* Open-licensed stand-ins for the ETS brand fonts (Speckless, Beausite Classic). */
-@font-face {
-    font-family: "Newsreader";
-    src: url("vendor/fonts/newsreader-latin-opsz-normal.woff2") format("woff2");
-    font-weight: 200 800;
-    font-display: swap;
-}
-
-@font-face {
-    font-family: "Hanken Grotesk";
-    src: url("vendor/fonts/hanken-grotesk-latin-wght-normal.woff2") format("woff2");
-    font-weight: 100 900;
-    font-display: swap;
-}
-
-:root {
-    --midnight: #1a212b;
-    --teal: #103d4b;
-    --cyan: #4dd3fe;
-    --eggshell: #f2e9d8;
-    --eggshell-soft: rgba(242, 233, 216, 0.8);
-    --rule: rgba(242, 233, 216, 0.55);
-
-    --serif: "Speckless", "Newsreader", Georgia, serif;
-    --sans: "Beausite Classic", "Hanken Grotesk", system-ui, sans-serif;
-    --display: clamp(2.5rem, 1.6rem + 3.2vw, 4rem);
-
-    --gutter: clamp(20px, 7.5vw, 108px);
-    --inset: clamp(0px, 4.9vw, 70px);
-    --section: clamp(72px, 10vw, 128px);
-}
+/* Homepage and content pages, styled after ets.org. Load brand.css first. */
 
 *,
 *::before,
@@ -162,71 +130,6 @@ a {
 .btn--ink:hover {
     background: var(--midnight);
     color: var(--eggshell);
-}
-
-/* Header */
-.top {
-    position: sticky;
-    top: 0;
-    z-index: 10;
-    background: var(--midnight);
-}
-
-.top__bar {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 24px;
-    min-height: 66px;
-    padding: 10px 24px;
-}
-
-.brand {
-    display: flex;
-    align-items: center;
-    gap: 16px;
-    font-weight: 600;
-    line-height: 1.2;
-}
-
-.brand img {
-    width: auto;
-    height: 44px;
-}
-
-.brand span {
-    padding-left: 16px;
-    border-left: 1px solid var(--rule);
-}
-
-.nav {
-    display: flex;
-    gap: 28px;
-    font-size: 0.875rem;
-}
-
-.nav a {
-    padding-block: 6px;
-    border-bottom: 1px solid transparent;
-}
-
-.nav a:hover,
-.nav a[aria-current] {
-    border-color: var(--cyan);
-}
-
-.menu-btn {
-    display: none;
-    padding: 12px;
-    margin-right: -12px;
-    border: 0;
-    background: none;
-    color: inherit;
-    cursor: pointer;
-}
-
-.menu-btn svg {
-    display: block;
 }
 
 /* Hero, with the two hairlines that frame ETS banners */
@@ -496,6 +399,168 @@ a {
     line-height: 1.2;
 }
 
+/* Content pages: dark hero, then long-form text on eggshell */
+.hero--page {
+    min-height: 380px;
+    padding-block: 140px 64px;
+}
+
+.page__body {
+    padding-block: 0 var(--section);
+}
+
+.page {
+    background: var(--eggshell);
+    color: var(--midnight);
+}
+
+.page .hero {
+    background: var(--midnight);
+    color: var(--eggshell);
+}
+
+.page__body a:focus-visible {
+    outline-color: var(--midnight);
+}
+
+.chapter {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 46rem);
+    gap: 24px clamp(32px, 6vw, 96px);
+    justify-content: space-between;
+    padding-block: clamp(48px, 6vw, 80px);
+}
+
+.chapter + .chapter {
+    border-top: 1px solid rgba(26, 33, 43, 0.35);
+}
+
+.chapter > h2 {
+    font-family: var(--serif);
+    font-size: clamp(1.75rem, 1.4rem + 1.2vw, 2.25rem);
+    font-weight: 400;
+    line-height: 1.2;
+    letter-spacing: -0.01em;
+    text-wrap: balance;
+}
+
+.chapter > .prose {
+    grid-column: 2;
+}
+
+.chapter--intro .prose > p:first-child {
+    font-family: var(--serif);
+    font-size: clamp(1.375rem, 1.2rem + 0.6vw, 1.625rem);
+    line-height: 1.35;
+}
+
+.chapter--intro .prose > p:first-child strong {
+    font-weight: inherit;
+}
+
+.prose {
+    font-size: 1.0625rem;
+    line-height: 1.6;
+    overflow-wrap: break-word;
+}
+
+.prose > * + * {
+    margin-top: 1.25em;
+}
+
+.prose h3 {
+    font-size: 1.25rem;
+    font-weight: 600;
+    line-height: 1.3;
+}
+
+.prose > * + h3 {
+    margin-top: 2em;
+}
+
+.prose strong {
+    font-weight: 600;
+}
+
+.prose li {
+    position: relative;
+    padding-left: 24px;
+}
+
+.prose li + li {
+    margin-top: 0.75em;
+}
+
+.prose li::before {
+    content: "";
+    position: absolute;
+    top: 0.8em;
+    left: 0;
+    width: 12px;
+    height: 1px;
+    background: var(--teal);
+}
+
+.prose .plain-list li {
+    padding-left: 0;
+}
+
+.prose .plain-list li::before {
+    content: none;
+}
+
+.prose a,
+.back a {
+    color: var(--teal);
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 4px;
+}
+
+.prose a:hover,
+.back a:hover {
+    text-decoration-thickness: 2px;
+}
+
+.back {
+    padding-top: 32px;
+    border-top: 1px solid rgba(26, 33, 43, 0.35);
+}
+
+.team-member {
+    display: grid;
+    grid-template-columns: 200px minmax(0, 1fr);
+    gap: 32px;
+    align-items: start;
+}
+
+.prose .team-member + .team-member {
+    margin-top: 40px;
+    padding-top: 40px;
+    border-top: 1px solid rgba(26, 33, 43, 0.35);
+}
+
+.team-member__photo {
+    width: 200px;
+    height: 200px;
+    object-fit: cover;
+}
+
+.team-member__body p {
+    margin-top: 12px;
+}
+
+/* The address is the one thing people come to this page for. */
+.page--contact .prose > p:nth-child(2) {
+    font-family: var(--serif);
+    font-size: clamp(1.5rem, 1rem + 2.4vw, 2.5rem);
+    line-height: 1.2;
+}
+
+.page--contact .prose > p:nth-child(2) strong {
+    font-weight: 400;
+}
+
 /* Partners: kept on eggshell so both logos keep their own colours */
 .partners {
     background: var(--eggshell);
@@ -523,6 +588,10 @@ a {
 .partners a:focus-visible,
 .why a:focus-visible {
     outline-color: var(--midnight);
+}
+
+.page + .partners {
+    border-top: 1px solid rgba(26, 33, 43, 0.35);
 }
 
 /* Footer */
@@ -560,6 +629,10 @@ a {
     gap: 40px;
 }
 
+.foot__cols:first-child {
+    padding-top: 72px;
+}
+
 .foot__cols h3 {
     color: var(--eggshell-soft);
     font-size: 0.875rem;
@@ -593,37 +666,12 @@ a {
 }
 
 @media (max-width: 1000px) {
-    .js .menu-btn {
-        display: block;
+    .chapter {
+        grid-template-columns: minmax(0, 1fr);
     }
 
-    .js .nav {
-        display: none;
-        position: absolute;
-        inset: 100% 0 auto;
-        flex-direction: column;
-        gap: 0;
-        padding: 8px 24px 24px;
-        background: var(--midnight);
-        font-size: 1.125rem;
-    }
-
-    .js .nav.is-open {
-        display: flex;
-    }
-
-    .js .nav a {
-        padding-block: 14px;
-        border-bottom-color: rgba(242, 233, 216, 0.2);
-    }
-
-    .js .nav a[aria-current] {
-        border-color: var(--cyan);
-    }
-
-    html:not(.js) .top__bar,
-    html:not(.js) .nav {
-        flex-wrap: wrap;
+    .chapter > .prose {
+        grid-column: 1;
     }
 }
 
@@ -654,6 +702,16 @@ a {
     .rows .wrap,
     .foot__cta {
         grid-template-columns: minmax(0, 1fr);
+    }
+
+    .hero--page {
+        min-height: 280px;
+        padding-block: 104px 48px;
+    }
+
+    .team-member {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 20px;
     }
 
     .rows .wrap {
@@ -703,10 +761,6 @@ a {
 }
 
 @media (max-width: 420px) {
-    .brand span {
-        font-size: 0.875rem;
-    }
-
     .foot__cols {
         grid-template-columns: 1fr;
     }

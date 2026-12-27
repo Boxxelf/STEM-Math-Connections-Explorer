@@ -1,0 +1,597 @@
+/* ETS look for the CS and MechE explorers, in light and dark. Load after brand.css and style.css.
+   Node, pill and course colours keep their meaning: blue = Calculus I, green = Calculus II,
+   red glow = connected, gray = prerequisite-only or not connected. The page text refers to them. */
+
+:root {
+    --bg: var(--eggshell);
+    --panel: #fbf6ec;
+    --hover: #e8ddc8;
+    --text: var(--midnight);
+    --text-soft: #4b535d;
+    --line: rgba(26, 33, 43, 0.28);
+    --accent: var(--teal);
+    --on-accent: var(--eggshell);
+    --calc-i: #2874a6;
+    --calc-i-tint: #d5e4ea;
+    --calc-ii: #1f7a4a;
+    --calc-ii-tint: #d8e6d0;
+    --gray-node: #94a3b8;
+    --node-edge: #ffffff;
+}
+
+html.theme-dark {
+    color-scheme: dark;
+    --bg: var(--midnight);
+    --panel: #222b37;
+    --hover: #2c3745;
+    --text: var(--eggshell);
+    --text-soft: #c0bbb1;
+    --line: rgba(242, 233, 216, 0.28);
+    --accent: var(--cyan);
+    --on-accent: var(--midnight);
+    --calc-i: #5dade2;
+    --calc-i-tint: #1f3a50;
+    --calc-ii: #6fd39b;
+    --calc-ii-tint: #1f4438;
+    --gray-node: #6b7280;
+    --node-edge: #222b37;
+}
+
+html,
+body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--sans);
+}
+
+button,
+select,
+input {
+    font-family: inherit;
+}
+
+h1,
+h2,
+h3,
+h4 {
+    color: var(--text);
+}
+
+body :focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+}
+
+/* Header */
+.app-top-bar {
+    z-index: 200;
+    flex-shrink: 0;
+}
+
+@media (min-width: 1101px) {
+    .app-top-bar .nav {
+        margin-left: auto;
+    }
+
+    .app-top-bar .top__actions {
+        order: 1;
+    }
+}
+
+.app-top-bar :focus-visible {
+    outline-color: var(--cyan);
+}
+
+/* Buttons */
+.theme-toggle,
+.instructions-button,
+.primary-btn,
+.tertiary-btn {
+    padding: 11px 16px;
+    border: 1px solid var(--text);
+    border-radius: 0;
+    color: var(--text);
+    font-size: 0.8rem;
+    font-weight: 600;
+    line-height: 1.15;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+}
+
+.app-top-bar .theme-toggle,
+.app-top-bar .instructions-button {
+    border-color: var(--eggshell);
+    color: var(--eggshell);
+}
+
+.theme-toggle:hover,
+.instructions-button:hover,
+.tertiary-btn:hover {
+    background: var(--text);
+    color: var(--bg);
+}
+
+.app-top-bar .theme-toggle:hover,
+.app-top-bar .instructions-button:hover {
+    background: var(--eggshell);
+    color: var(--midnight);
+}
+
+.primary-btn {
+    padding: 16px 20px;
+    border-color: var(--cyan);
+    background: var(--cyan);
+    color: var(--midnight);
+}
+
+.primary-btn:hover {
+    border-color: var(--midnight);
+    background: var(--midnight);
+    box-shadow: none;
+    color: var(--eggshell);
+}
+
+html.theme-dark .primary-btn:hover {
+    border-color: var(--eggshell);
+    background: var(--eggshell);
+    color: var(--midnight);
+}
+
+/* Columns */
+.sidebar-left,
+.sidebar-right {
+    background: var(--bg);
+    box-shadow: none;
+}
+
+.sidebar-left {
+    border-right: 1px solid var(--line);
+}
+
+.sidebar-right {
+    border-left: 1px solid var(--line);
+    padding: 24px;
+}
+
+.sidebar-header h2,
+.main-title-group h1,
+.instructions-modal h2,
+#rationale-display h3,
+.empty-state h3 {
+    font-family: var(--serif);
+    font-weight: 400;
+    line-height: 1.2;
+    letter-spacing: -0.01em;
+}
+
+.sidebar-header h2,
+#rationale-display h3,
+.empty-state h3 {
+    font-size: 1.6rem;
+}
+
+.main-title-group h1 {
+    font-size: 2.1rem;
+}
+
+.sidebar-section h3 {
+    color: var(--text);
+    font-size: 0.9rem;
+    font-weight: 400;
+    letter-spacing: 0.06em;
+}
+
+html.theme-dark .sidebar-section h3 {
+    color: var(--cyan);
+}
+
+.main-subtitle,
+.course-selection-summary,
+.core-summary,
+.topic-label small,
+.cs-selection-summary,
+.calc-filter,
+.empty-state p,
+.precursor-message,
+.multi-node-level,
+#rationale-level {
+    color: var(--text-soft);
+}
+
+.sidebar-right .empty-state {
+    margin-top: 0;
+}
+
+/* Topic trees */
+.cs-category-button,
+.cs-category-button:hover,
+.cs-topic-button,
+.tree-course,
+.tree-core,
+.tree-topic {
+    border: 1px solid var(--line);
+    border-radius: 0;
+    background: var(--panel);
+    color: var(--text);
+}
+
+.cs-category-name {
+    color: inherit;
+}
+
+.cs-category-button:hover,
+.cs-topic-button:hover,
+.tree-core:hover:not(.disabled),
+.tree-topic:hover:not(.disabled) {
+    border-color: var(--text);
+    background: var(--hover);
+}
+
+.cs-topic-button.active,
+.tree-core.active,
+.tree-topic.active {
+    border-color: var(--accent);
+    background: var(--accent);
+    color: var(--on-accent);
+}
+
+.tree-core.active .core-summary,
+.tree-topic.active small {
+    color: inherit;
+}
+
+.tree-course.calculus-i,
+.tree-course.calculus-i:hover {
+    border-color: var(--line);
+    border-left: 4px solid var(--calc-i);
+    background: var(--calc-i-tint);
+    color: var(--text);
+}
+
+.tree-course.calculus-ii,
+.tree-course.calculus-ii:hover {
+    border-color: var(--line);
+    border-left: 4px solid var(--calc-ii);
+    background: var(--calc-ii-tint);
+    color: var(--text);
+}
+
+.tree-core.disabled,
+.tree-topic.disabled,
+.tree-topic:disabled,
+.cs-topic-button.cs-topic-no-connection,
+.cs-topic-button.cs-topic-no-connection:hover {
+    border-color: var(--line);
+    background: transparent;
+    color: var(--text);
+}
+
+.tree-core.disabled .tree-core-left,
+.tree-topic.disabled .topic-label {
+    color: inherit;
+}
+
+.cs-select-all-checkbox,
+.course-checkbox,
+#connection-threshold {
+    accent-color: var(--accent);
+}
+
+/* Centre panel */
+.chart-container {
+    border: 1px solid var(--line);
+    border-radius: 0;
+    background: var(--panel);
+    box-shadow: none;
+}
+
+.view-tabs {
+    gap: 24px;
+    padding: 0;
+    border-radius: 0;
+    background: none;
+}
+
+.view-tab,
+.view-tab.active {
+    padding: 8px 0;
+    border-bottom: 2px solid transparent;
+    border-radius: 0;
+    background: none;
+    box-shadow: none;
+    color: var(--text-soft);
+    font-size: 0.95rem;
+}
+
+.view-tab.active {
+    border-bottom-color: var(--accent);
+    color: var(--text);
+}
+
+.view-tab:not(.active):hover {
+    color: var(--text);
+}
+
+#calc-sort-mode {
+    padding: 8px;
+    border: 1px solid var(--line);
+    border-radius: 0;
+    background: var(--bg);
+    color: var(--text);
+}
+
+#connection-threshold-value {
+    color: var(--text);
+}
+
+.graph-legend {
+    border: 1px solid var(--line);
+    border-radius: 0;
+    background: var(--bg);
+    box-shadow: none;
+    color: var(--text);
+}
+
+.graph-legend__title {
+    color: var(--text-soft);
+    font-weight: 600;
+}
+
+.graph-legend__swatch {
+    border-color: var(--node-edge);
+}
+
+.graph-legend__swatch--connected {
+    border-color: #ff4d4f;
+}
+
+.graph-legend__swatch--prereq-only,
+.graph-legend__swatch--unconnected {
+    background: var(--gray-node);
+}
+
+/* Map */
+.node-circle {
+    stroke: var(--node-edge);
+}
+
+.node.prereq-only .node-circle {
+    fill: var(--gray-node);
+}
+
+.node-label {
+    fill: var(--text);
+    font-family: var(--sans);
+    text-shadow: 0 1px 2px var(--panel);
+}
+
+html.theme-dark .link:not(.incoming-link) {
+    stroke: #8a93a0;
+}
+
+html.theme-dark .link.incoming-link,
+html.theme-dark .node.incoming .node-circle {
+    stroke: #60a5fa;
+}
+
+.tooltip {
+    border-radius: 0;
+    background: var(--teal);
+    box-shadow: none;
+    color: var(--eggshell);
+    font: 500 14px var(--sans);
+}
+
+/* Connected calculus list */
+.calc-topic-row {
+    border-radius: 0;
+}
+
+.calc-topic-row.active {
+    background: var(--hover);
+    box-shadow: 0 0 0 1px var(--accent);
+}
+
+.calc-pill {
+    border-radius: 0;
+    background: #2874a6;
+    box-shadow: none;
+}
+
+.calc-pill > div {
+    min-width: 0;
+}
+
+.calc-pill-label {
+    white-space: normal;
+}
+
+.calc-pill:hover {
+    transform: none;
+    box-shadow: none;
+}
+
+.calc-pill--calculus-ii {
+    background: #1f7a4a;
+}
+
+.calc-pill--no-rationale {
+    background: var(--hover);
+    color: var(--text);
+}
+
+.calc-topic-textbook-btn {
+    border-radius: 0;
+    background: var(--calc-i-tint);
+    color: var(--calc-i);
+}
+
+.calc-topic-textbook-btn--calculus-ii {
+    background: var(--calc-ii-tint);
+    color: var(--calc-ii);
+}
+
+.calc-topic-textbook-btn:hover {
+    background: var(--hover);
+}
+
+.calc-topic-textbook-btn--empty,
+.calc-topic-textbook-btn--calculus-ii.calc-topic-textbook-btn--empty {
+    background: none;
+    color: var(--text-soft);
+}
+
+.calc-book-tooltip {
+    border: 1px solid var(--line);
+    border-radius: 0;
+    background: var(--bg);
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.25);
+    color: var(--text);
+}
+
+.calc-book-tooltip-heading,
+.calc-book-tooltip-text {
+    color: var(--text);
+}
+
+.calc-book-tooltip-empty {
+    color: var(--text-soft);
+}
+
+.calc-book-tooltip-buy,
+.calc-book-tooltip-buy:hover {
+    color: var(--accent);
+}
+
+/* Details */
+#rationale-content h5 {
+    border-bottom-color: var(--line);
+    color: var(--accent);
+    font-size: 0.95rem;
+}
+
+.rationale-item,
+.no-rationale-message {
+    padding: 12px 14px;
+    border: 0;
+    border-left: 2px solid var(--accent);
+    border-radius: 0;
+    background: var(--panel);
+    color: var(--text);
+    font-size: 0.95rem;
+    line-height: 1.5;
+}
+
+.rationale-item strong,
+.precursor-successor-list,
+.multi-node-title,
+.katex {
+    color: inherit;
+}
+
+.no-rationale-message {
+    border-left-color: var(--line);
+    color: var(--text-soft);
+}
+
+.node-separator {
+    border-top-color: var(--line);
+}
+
+/* Instructions */
+.instructions-overlay {
+    background: rgba(26, 33, 43, 0.8);
+}
+
+.instructions-modal {
+    max-height: calc(100vh - 48px);
+    box-sizing: border-box;
+    overflow-y: auto;
+    border-radius: 0;
+    background: var(--bg);
+    box-shadow: none;
+}
+
+html.theme-dark .instructions-modal {
+    background: var(--teal);
+}
+
+.instructions-modal h2 {
+    padding-right: 32px;
+    font-size: 2rem;
+    color: var(--text);
+}
+
+.instructions-tagline,
+.instructions-steps,
+.instructions-close {
+    color: var(--text);
+}
+
+/* Narrow screens: stack the three columns and let the page scroll */
+@media (max-width: 900px) {
+    html:not(.cce-ios-app):has(body.app-with-topbar),
+    html:not(.cce-ios-app) body.app-with-topbar {
+        width: auto;
+        height: auto;
+        overflow: visible;
+    }
+
+    html:not(.cce-ios-app) body.app-with-topbar .container {
+        flex-direction: column;
+    }
+
+    html:not(.cce-ios-app) body.app-with-topbar .sidebar-left,
+    html:not(.cce-ios-app) body.app-with-topbar .sidebar-right {
+        width: auto;
+        height: auto;
+        border: 0;
+    }
+
+    html:not(.cce-ios-app) body.app-with-topbar .main-content {
+        height: auto;
+        padding: 24px 16px;
+        border-block: 1px solid var(--line);
+    }
+
+    html:not(.cce-ios-app) .chart-container {
+        flex: none;
+        height: 80vh;
+        min-height: 520px;
+        margin: 0;
+    }
+
+    html:not(.cce-ios-app) .calc-list-header {
+        flex-direction: column;
+    }
+
+    html:not(.cce-ios-app) .cs-selection-summary {
+        max-width: none;
+    }
+}
+
+@media (max-width: 760px) {
+    .app-top-bar .brand span {
+        display: none;
+    }
+
+    .app-top-bar .top__bar {
+        gap: 12px;
+        padding-inline: 16px;
+    }
+
+    .app-top-bar .top__actions {
+        margin-left: auto;
+        gap: 8px;
+    }
+
+    .app-top-bar .theme-toggle,
+    .app-top-bar .instructions-button {
+        padding-inline: 10px;
+        letter-spacing: 0.04em;
+    }
+
+    .instructions-modal {
+        padding: 28px 20px;
+    }
+}

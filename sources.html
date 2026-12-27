@@ -4,106 +4,153 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Source materials — STEM–Math Connections Explorer</title>
-    <script>
-        (function () {
-            try {
-                var t = localStorage.getItem('cce-theme');
-                var dark = t === 'dark' || (!t && window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches);
-                if (dark) document.documentElement.classList.add('theme-dark');
-            } catch (e) { /* ignore */ }
-        })();
-    </script>
-    <link rel="stylesheet" href="style.css">
+    <script>document.documentElement.classList.add('js');</script>
+    <link rel="stylesheet" href="brand.css">
+    <link rel="stylesheet" href="site.css">
 </head>
-<body class="site-page sources-body">
-    <header class="site-header" role="banner">
-        <div class="site-header-inner">
-            <a href="index.html" class="site-brand">STEM–Math Connections Explorer</a>
-            <nav class="site-nav" aria-label="Primary">
-                <a href="index.html" class="site-nav__link">Home</a>
-                <a href="about.html" class="site-nav__link">About</a>
-                <a href="how-to-use.html" class="site-nav__link">How to Use</a>
-                <a href="methods.html" class="site-nav__link">Methods</a>
-                <a href="team.html" class="site-nav__link">Team</a>
-                <a href="dissemination.html" class="site-nav__link">Dissemination</a>
-                <a href="contact.html" class="site-nav__link">Contact</a>
+<body>
+    <a class="skip-link" href="#main">Skip to main content</a>
+
+    <header class="top">
+        <div class="top__bar">
+            <a href="index.html" class="brand">
+                <img src="logos/ETS_Research_Institute-light.png" alt="ETS Research Institute" width="480" height="252">
+                <span>STEM–Math Connections Explorer</span>
+            </a>
+            <button type="button" class="menu-btn" aria-expanded="false" aria-controls="nav" aria-label="Menu">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M2 5h20M2 12h20M2 19h20"/></svg>
+            </button>
+            <nav class="nav" id="nav" aria-label="Primary">
+                <a href="index.html">Home</a>
+                <a href="about.html">About</a>
+                <a href="how-to-use.html">How to Use</a>
+                <a href="methods.html">Methods</a>
+                <a href="team.html">Team</a>
+                <a href="dissemination.html">Dissemination</a>
+                <a href="contact.html">Contact</a>
             </nav>
-            <div class="site-header-actions">
-                <button type="button" id="theme-toggle" class="theme-toggle" aria-pressed="false" title="Toggle dark mode">Dark</button>
-            </div>
         </div>
     </header>
 
-    <main class="sources-main" id="main">
-        <h1 class="sources-title">Source materials</h1>
-        <p class="sources-lead">
-            Connection maps and data used to build this explorer. Files open in the browser or save when you use the download links (CSV and other formats).
-            Formal PDF connection maps and rationale documents—placeholders below—will be linked here when available.
-        </p>
-
-        <section class="sources-section" aria-labelledby="sec-pdf">
-            <h2 id="sec-pdf" class="sources-heading">Documents (PDF)</h2>
-            <p class="sources-note">Placeholder—add files under this site and link below when ready.</p>
-            <ul class="sources-list">
-                <li><span class="sources-placeholder">Connection maps (PDF) — coming soon</span></li>
-                <li><span class="sources-placeholder">Rationale summaries (PDF) — coming soon</span></li>
-            </ul>
+    <main class="page page--sources" id="main">
+        <section class="hero hero--page" aria-labelledby="page-title">
+            <div class="wrap">
+                <div class="hero__text">
+                    <h1 id="page-title" class="display">Source materials</h1>
+                </div>
+            </div>
         </section>
 
-        <section class="sources-section" aria-labelledby="sec-app-csv">
-            <h2 id="sec-app-csv" class="sources-heading">Application data (CSV)</h2>
-            <p class="sources-note">These files are loaded by or aligned with the live explorer.</p>
-            <ul class="sources-list">
-                <li><a href="Calculus%20topic%20list-Table%201.csv" download>Calculus topic list-Table 1.csv</a></li>
-                <li><a href="CS%20topic%20lists-Table%201.csv" download>CS topic lists-Table 1.csv</a></li>
-                <li><a href="ME%20topic%20lists.csv" download>ME topic lists.csv</a></li>
-                <li><a href="Calculus%20topic%20labeling%20scheme.csv" download>Calculus topic labeling scheme.csv</a></li>
-                <li><a href="ML-Calc-Table%201.csv" download>ML-Calc-Table 1.csv</a></li>
-                <li><a href="Alg-Calc-Table%201.csv" download>Alg-Calc-Table 1.csv</a></li>
-                <li><a href="AI-Calc-Table%201.csv" download>AI-Calc-Table 1.csv</a></li>
-                <li><a href="CG-Calc-Table%201.csv" download>CG-Calc-Table 1.csv</a></li>
-                <li><a href="ML_Alg_AI_CG_Rationales_081525%28Rationales%29.csv" download>ML_Alg_AI_CG_Rationales_081525(Rationales).csv</a></li>
-            </ul>
-        </section>
-
-        <section class="sources-section" aria-labelledby="sec-meche">
-            <h2 id="sec-meche" class="sources-heading">Mechanical Engineering reference exports</h2>
-            <p class="sources-note">CSV bundle under <code class="sources-code">resources/</code>.</p>
-            <ul class="sources-list">
-                <li><a href="resources/MechE-Calc%20connections_030626/Calculus%20topic%20list-Table%201.csv" download>Calculus topic list-Table 1.csv</a></li>
-                <li><a href="resources/MechE-Calc%20connections_030626/ME%20topic%20list-Table%201.csv" download>ME topic list-Table 1.csv</a></li>
-                <li><a href="resources/MechE-Calc%20connections_030626/Dynamics-Calc-Table%201.csv" download>Dynamics-Calc-Table 1.csv</a></li>
-                <li><a href="resources/MechE-Calc%20connections_030626/Fluids-Calc-Table%201.csv" download>Fluids-Calc-Table 1.csv</a></li>
-            </ul>
-        </section>
-
-        <section class="sources-section" aria-labelledby="sec-graph">
-            <h2 id="sec-graph" class="sources-heading">Graph sources (Mermaid)</h2>
-            <p class="sources-note">Diagram sources for CS topic structure (not loaded by the web app).</p>
-            <ul class="sources-list">
-                <li><a href="resources/All_Computer_Science_Topics%20(3).mmd" download>All_Computer_Science_Topics (3).mmd</a></li>
-                <li><a href="resources/All_Computer_Science_Topics_Update.mmd" download>All_Computer_Science_Topics_Update.mmd</a></li>
-            </ul>
-        </section>
-
-        <p class="sources-back"><a href="index.html">← Back to home</a></p>
+        <div class="wrap page__body">
+            <div class="chapter chapter--intro">
+                <div class="prose">
+                <p>
+                    Connection maps and data used to build this explorer. Files open in the browser or save when you use the download links (CSV and other formats).
+                    Formal PDF connection maps and rationale documents—placeholders below—will be linked here when available.
+                </p>
+                </div>
+            </div>
+            <section class="chapter">
+                <h2 id="sec-pdf">Documents (PDF)</h2>
+                <div class="prose">
+                <p>Placeholder—add files under this site and link below when ready.</p>
+                <ul>
+                    <li><span>Connection maps (PDF) — coming soon</span></li>
+                    <li><span>Rationale summaries (PDF) — coming soon</span></li>
+                </ul>
+                </div>
+            </section>
+            <section class="chapter">
+                <h2 id="sec-app-csv">Application data (CSV)</h2>
+                <div class="prose">
+                <p>These files are loaded by or aligned with the live explorer.</p>
+                <ul>
+                    <li><a href="Calculus%20topic%20list-Table%201.csv" download>Calculus topic list-Table 1.csv</a></li>
+                    <li><a href="CS%20topic%20lists-Table%201.csv" download>CS topic lists-Table 1.csv</a></li>
+                    <li><a href="ME%20topic%20lists.csv" download>ME topic lists.csv</a></li>
+                    <li><a href="Calculus%20topic%20labeling%20scheme.csv" download>Calculus topic labeling scheme.csv</a></li>
+                    <li><a href="ML-Calc-Table%201.csv" download>ML-Calc-Table 1.csv</a></li>
+                    <li><a href="Alg-Calc-Table%201.csv" download>Alg-Calc-Table 1.csv</a></li>
+                    <li><a href="AI-Calc-Table%201.csv" download>AI-Calc-Table 1.csv</a></li>
+                    <li><a href="CG-Calc-Table%201.csv" download>CG-Calc-Table 1.csv</a></li>
+                    <li><a href="ML_Alg_AI_CG_Rationales_081525%28Rationales%29.csv" download>ML_Alg_AI_CG_Rationales_081525(Rationales).csv</a></li>
+                </ul>
+                </div>
+            </section>
+            <section class="chapter">
+                <h2 id="sec-meche">Mechanical Engineering reference exports</h2>
+                <div class="prose">
+                <p>CSV bundle under <code>resources/</code>.</p>
+                <ul>
+                    <li><a href="resources/MechE-Calc%20connections_030626/Calculus%20topic%20list-Table%201.csv" download>Calculus topic list-Table 1.csv</a></li>
+                    <li><a href="resources/MechE-Calc%20connections_030626/ME%20topic%20list-Table%201.csv" download>ME topic list-Table 1.csv</a></li>
+                    <li><a href="resources/MechE-Calc%20connections_030626/Dynamics-Calc-Table%201.csv" download>Dynamics-Calc-Table 1.csv</a></li>
+                    <li><a href="resources/MechE-Calc%20connections_030626/Fluids-Calc-Table%201.csv" download>Fluids-Calc-Table 1.csv</a></li>
+                </ul>
+                </div>
+            </section>
+            <section class="chapter">
+                <h2 id="sec-graph">Graph sources (Mermaid)</h2>
+                <div class="prose">
+                <p>Diagram sources for CS topic structure (not loaded by the web app).</p>
+                <ul>
+                    <li><a href="resources/All_Computer_Science_Topics%20(3).mmd" download>All_Computer_Science_Topics (3).mmd</a></li>
+                    <li><a href="resources/All_Computer_Science_Topics_Update.mmd" download>All_Computer_Science_Topics_Update.mmd</a></li>
+                </ul>
+                </div>
+            </section>
+            <p class="back"><a href="index.html">← Back to home</a></p>
+        </div>
     </main>
 
-    <footer class="site-footer" role="contentinfo">
-        <div class="site-footer-inner">
-            <div class="site-partner-logos" aria-label="Partner organizations">
-                <a href="https://www.ets.org/research.html" class="site-partner-logo site-partner-logo--primary" target="_blank" rel="noopener noreferrer">
-                    <img src="logos/ETS_Research_Institute.png" alt="ETS Research Institute" width="320" height="70" loading="lazy">
-                </a>
-                <a href="https://www.wested.org/" class="site-partner-logo site-partner-logo--sub" target="_blank" rel="noopener noreferrer">
-                    <img src="logos/logo-wested.png" alt="WestEd" width="140" height="32" loading="lazy">
-                </a>
+    <aside class="partners" aria-label="Partner organizations">
+        <div class="wrap">
+            <p>Project partners</p>
+            <a href="https://www.ets.org/research.html" target="_blank" rel="noopener noreferrer"><img src="logos/ETS_Research_Institute.png" alt="ETS Research Institute" width="2082" height="1091" style="height:64px" loading="lazy"></a>
+            <a href="https://www.wested.org/" target="_blank" rel="noopener noreferrer"><img src="logos/logo-wested.png" alt="WestEd" width="1000" height="163" style="height:28px" loading="lazy"></a>
+        </div>
+    </aside>
+
+    <footer class="foot">
+        <div class="wrap">
+            <div class="foot__cta">
+                <h2>Get in touch</h2>
+                <div>
+                    <p>Questions or feedback about the mappings? Contact the project team.</p>
+                    <a href="contact.html" class="btn btn--primary">Contact</a>
+                </div>
             </div>
-            <p class="site-footer-note">STEM–Math Connections Explorer</p>
-            <p class="site-footer-license">Hero images: <a href="https://www.123rf.com/license/standard/" class="site-footer-link" target="_blank" rel="noopener noreferrer">123RF Standard License</a></p>
+            <div class="foot__cols">
+                <div>
+                    <h3>Mappings</h3>
+                    <ul>
+                        <li><a href="cs.html">Computer Science</a></li>
+                        <li><a href="meche/index.html">Mechanical Engineering</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h3>Using the maps</h3>
+                    <ul>
+                        <li><a href="how-to-use.html">How to Use</a></li>
+                        <li><a href="methods.html">Methods</a></li>
+                        <li><a href="sources.html" aria-current="page">Source materials</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h3>Project</h3>
+                    <ul>
+                        <li><a href="about.html">About</a></li>
+                        <li><a href="team.html">Team</a></li>
+                        <li><a href="dissemination.html">Dissemination</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="foot__note">
+                <p>STEM–Math Connections Explorer</p>
+            </div>
         </div>
     </footer>
 
-    <script src="theme-toggle.js"></script>
+    <script src="site.js"></script>
 </body>
 </html>

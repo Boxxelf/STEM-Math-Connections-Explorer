@@ -112,7 +112,11 @@ After a few minutes, your site will be live at:
 ├── cs.html                 # CS–Calculus explorer
 ├── home.html               # Redirects to ./
 ├── app.js                  # CS application logic
-├── style.css               # Shared styles
+├── brand.css              # Shared: fonts, brand colors, site header
+├── site.css               # Home and content pages
+├── style.css              # CS / MechE explorers: layout and components
+├── explorer.css           # CS / MechE explorers: ETS colors, light and dark
+├── site.js                # Header menu on narrow screens
 ├── graph_data.json         # CS graph data
 ├── meche/
 │   ├── index.html          # ME version

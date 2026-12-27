@@ -4,92 +4,139 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>How to Use — STEM–Math Connections Explorer</title>
-    <script>
-        (function () {
-            try {
-                var t = localStorage.getItem('cce-theme');
-                var dark = t === 'dark' || (!t && window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches);
-                if (dark) document.documentElement.classList.add('theme-dark');
-            } catch (e) { /* ignore */ }
-        })();
-    </script>
-    <link rel="stylesheet" href="style.css">
+    <script>document.documentElement.classList.add('js');</script>
+    <link rel="stylesheet" href="brand.css">
+    <link rel="stylesheet" href="site.css">
 </head>
-<body class="site-page">
-    <header class="site-header" role="banner">
-        <div class="site-header-inner">
-            <a href="index.html" class="site-brand">STEM–Math Connections Explorer</a>
-            <nav class="site-nav" aria-label="Primary">
-                <a href="index.html" class="site-nav__link">Home</a>
-                <a href="about.html" class="site-nav__link">About</a>
-                <a href="how-to-use.html" class="site-nav__link site-nav__link--current" aria-current="page">How to Use</a>
-                <a href="methods.html" class="site-nav__link">Methods</a>
-                <a href="team.html" class="site-nav__link">Team</a>
-                <a href="dissemination.html" class="site-nav__link">Dissemination</a>
-                <a href="contact.html" class="site-nav__link">Contact</a>
+<body>
+    <a class="skip-link" href="#main">Skip to main content</a>
+
+    <header class="top">
+        <div class="top__bar">
+            <a href="index.html" class="brand">
+                <img src="logos/ETS_Research_Institute-light.png" alt="ETS Research Institute" width="480" height="252">
+                <span>STEM–Math Connections Explorer</span>
+            </a>
+            <button type="button" class="menu-btn" aria-expanded="false" aria-controls="nav" aria-label="Menu">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M2 5h20M2 12h20M2 19h20"/></svg>
+            </button>
+            <nav class="nav" id="nav" aria-label="Primary">
+                <a href="index.html">Home</a>
+                <a href="about.html">About</a>
+                <a href="how-to-use.html" aria-current="page">How to Use</a>
+                <a href="methods.html">Methods</a>
+                <a href="team.html">Team</a>
+                <a href="dissemination.html">Dissemination</a>
+                <a href="contact.html">Contact</a>
             </nav>
-            <div class="site-header-actions">
-                <button type="button" id="theme-toggle" class="theme-toggle" aria-pressed="false" title="Toggle dark mode">Dark</button>
-            </div>
         </div>
     </header>
 
-    <section class="site-hero site-hero--with-image site-hero--how-to-use site-hero--inner" aria-labelledby="page-title">
-        <div class="site-hero-inner">
-            <h1 id="page-title">How to Use</h1>
+    <main class="page page--how-to-use" id="main">
+        <section class="hero hero--page" aria-labelledby="page-title">
+            <img class="hero__image" src="images/web/meche.jpg" alt="" width="1600" height="656" fetchpriority="high">
+            <div class="wrap">
+                <div class="hero__text">
+                    <h1 id="page-title" class="display">How to Use</h1>
+                </div>
+            </div>
+        </section>
+
+        <div class="wrap page__body">
+            <section class="chapter">
+                <h2>Interpreting the Maps</h2>
+                <div class="prose">
+                <p>The degree mappings on this site are designed to show how concepts from <strong>Calculus I</strong> and <strong>Calculus II</strong> relate to content in advanced, degree‑required coursework. Each map presents calculus topics alongside disciplinary course topics and highlights where meaningful connections exist.</p>
+                <p>In the visualizations, <strong>calculus topics</strong> represent foundational mathematical ideas typically taught in the standard calculus sequence. <strong>Disciplinary topics</strong> represent core concepts commonly covered in upper‑level courses within a given field (for example, algorithms or machine learning in Computer Science, or fluid mechanics and dynamics in Mechanical Engineering). Links between topics indicate that a calculus concept supports understanding, problem solving, or reasoning in that disciplinary context.</p>
+                <p>Not all calculus topics connect equally, or at all, to advanced courses. Stronger concentrations of connections suggest areas where calculus plays a central role, while sparse or absent connections point to topics that may be less frequently used, at least in the courses examined. The maps are <strong>exploratory tools</strong>: they are intended to surface patterns, prompt reflection, and support conversations across disciplines, rather than to prescribe a single curricular pathway.</p>
+
+                <h3>Node colors on the concept map</h3>
+                <p>On the <strong>Full calculus concept map</strong>, each node represents a calculus topic. A legend in the bottom-left corner of the map summarizes the color coding. When you select disciplinary topics on the left, the map highlights how each calculus topic relates to your selection:</p>
+                <ul>
+                    <li><strong>Blue</strong> — Calculus I topics</li>
+                    <li><strong>Green</strong> — Calculus II topics</li>
+                    <li><strong>Red glow</strong> — Connected to your selected disciplinary topics</li>
+                    <li><strong>Opaque gray</strong> — Prerequisite-only connections to your selected topics (supporting ideas that are not directly connected)</li>
+                    <li><strong>Faded gray</strong> — No direct or prerequisite connection to your selected topics</li>
+                </ul>
+                <p>Before you make a disciplinary selection, all visible nodes appear in blue or green according to course. The highlighting states above apply once you filter by CS or Mechanical Engineering topics.</p>
+                </div>
+            </section>
+            <section class="chapter">
+                <h2>Use Cases</h2>
+                <div class="prose">
+                <p>The mappings are intended to support a range of audiences and purposes:</p>
+                <ul>
+                    <li><strong>Faculty and curriculum designers</strong> can use the maps to examine how calculus topics align with disciplinary needs, identify potential gaps or redundancies, and support conversations about course sequencing, emphasis, or redesign.</li>
+                    <li><strong>Calculus instructors</strong> can explore where and how their course content is used in downstream coursework, helping to inform instructional choices, examples, and emphasis on particular concepts.</li>
+                    <li><strong>Disciplinary instructors</strong> can use the maps to better understand students’ mathematical preparation, anticipate where targeted review or support might be needed, and clarify expectations around prerequisite knowledge.</li>
+                    <li><strong>Advisors and academic leaders</strong> can use the mappings to support discussions about degree pathways, prerequisites, and student progression, particularly when considering equity‑oriented reforms to gateway mathematics.</li>
+                    <li><strong>Researchers</strong> can draw on the mappings as an evidence base for studying alignment between mathematics instruction and degree outcomes, or for generating new research questions about transfer, curriculum coherence, and student persistence.</li>
+                </ul>
+                </div>
+            </section>
+            <section class="chapter">
+                <h2>Limitations</h2>
+                <div class="prose">
+                <p>The degree mappings are designed to support sensemaking and discussion, but they come with <strong>important limitations</strong>.</p>
+                <p><strong>First,</strong> the mappings reflect patterns derived from analyses of representative course syllabi, commonly used textbooks, and expert review. They are not exhaustive of all courses, institutions, or instructional approaches, and they should not be interpreted as universal requirements for every program.</p>
+                <p><strong>Second,</strong> a connection shown in the maps does not imply that students will automatically transfer calculus knowledge into disciplinary contexts. Instructional practices, course design, and students’ prior experiences all influence whether and how transfer occurs.</p>
+                <p><strong>Third,</strong> the absence of a connection does not mean that a calculus topic is unimportant in an absolute sense. Some ideas may support broader mathematical reasoning, prepare students for later courses not included here, or serve purposes beyond the specific courses examined.</p>
+                <p><strong>Finally,</strong> the mappings are descriptive rather than prescriptive. They are intended to inform inquiry, dialogue, and decision‑making, not to dictate curricula or replace local expertise. Users are encouraged to interpret the maps in conjunction with institutional context, disciplinary judgment, and ongoing engagement with students and faculty.</p>
+                </div>
+            </section>
         </div>
-    </section>
-
-    <main class="site-main site-prose" id="main">
-        <h2>Interpreting the Maps</h2>
-        <p>The degree mappings on this site are designed to show how concepts from <strong>Calculus I</strong> and <strong>Calculus II</strong> relate to content in advanced, degree‑required coursework. Each map presents calculus topics alongside disciplinary course topics and highlights where meaningful connections exist.</p>
-        <p>In the visualizations, <strong>calculus topics</strong> represent foundational mathematical ideas typically taught in the standard calculus sequence. <strong>Disciplinary topics</strong> represent core concepts commonly covered in upper‑level courses within a given field (for example, algorithms or machine learning in Computer Science, or fluid mechanics and dynamics in Mechanical Engineering). Links between topics indicate that a calculus concept supports understanding, problem solving, or reasoning in that disciplinary context.</p>
-        <p>Not all calculus topics connect equally, or at all, to advanced courses. Stronger concentrations of connections suggest areas where calculus plays a central role, while sparse or absent connections point to topics that may be less frequently used, at least in the courses examined. The maps are <strong>exploratory tools</strong>: they are intended to surface patterns, prompt reflection, and support conversations across disciplines, rather than to prescribe a single curricular pathway.</p>
-
-        <h3>Node colors on the concept map</h3>
-        <p>On the <strong>Full calculus concept map</strong>, each node represents a calculus topic. A legend in the bottom-left corner of the map summarizes the color coding. When you select disciplinary topics on the left, the map highlights how each calculus topic relates to your selection:</p>
-        <ul>
-            <li><strong>Blue</strong> — Calculus I topics</li>
-            <li><strong>Green</strong> — Calculus II topics</li>
-            <li><strong>Red glow</strong> — Connected to your selected disciplinary topics</li>
-            <li><strong>Opaque gray</strong> — Prerequisite-only connections to your selected topics (supporting ideas that are not directly connected)</li>
-            <li><strong>Faded gray</strong> — No direct or prerequisite connection to your selected topics</li>
-        </ul>
-        <p>Before you make a disciplinary selection, all visible nodes appear in blue or green according to course. The highlighting states above apply once you filter by CS or Mechanical Engineering topics.</p>
-
-        <h2>Use Cases</h2>
-        <p>The mappings are intended to support a range of audiences and purposes:</p>
-        <ul>
-            <li><strong>Faculty and curriculum designers</strong> can use the maps to examine how calculus topics align with disciplinary needs, identify potential gaps or redundancies, and support conversations about course sequencing, emphasis, or redesign.</li>
-            <li><strong>Calculus instructors</strong> can explore where and how their course content is used in downstream coursework, helping to inform instructional choices, examples, and emphasis on particular concepts.</li>
-            <li><strong>Disciplinary instructors</strong> can use the maps to better understand students’ mathematical preparation, anticipate where targeted review or support might be needed, and clarify expectations around prerequisite knowledge.</li>
-            <li><strong>Advisors and academic leaders</strong> can use the mappings to support discussions about degree pathways, prerequisites, and student progression, particularly when considering equity‑oriented reforms to gateway mathematics.</li>
-            <li><strong>Researchers</strong> can draw on the mappings as an evidence base for studying alignment between mathematics instruction and degree outcomes, or for generating new research questions about transfer, curriculum coherence, and student persistence.</li>
-        </ul>
-
-        <h2>Limitations</h2>
-        <p>The degree mappings are designed to support sensemaking and discussion, but they come with <strong>important limitations</strong>.</p>
-        <p><strong>First,</strong> the mappings reflect patterns derived from analyses of representative course syllabi, commonly used textbooks, and expert review. They are not exhaustive of all courses, institutions, or instructional approaches, and they should not be interpreted as universal requirements for every program.</p>
-        <p><strong>Second,</strong> a connection shown in the maps does not imply that students will automatically transfer calculus knowledge into disciplinary contexts. Instructional practices, course design, and students’ prior experiences all influence whether and how transfer occurs.</p>
-        <p><strong>Third,</strong> the absence of a connection does not mean that a calculus topic is unimportant in an absolute sense. Some ideas may support broader mathematical reasoning, prepare students for later courses not included here, or serve purposes beyond the specific courses examined.</p>
-        <p><strong>Finally,</strong> the mappings are descriptive rather than prescriptive. They are intended to inform inquiry, dialogue, and decision‑making, not to dictate curricula or replace local expertise. Users are encouraged to interpret the maps in conjunction with institutional context, disciplinary judgment, and ongoing engagement with students and faculty.</p>
     </main>
 
-    <footer class="site-footer" role="contentinfo">
-        <div class="site-footer-inner">
-            <div class="site-partner-logos" aria-label="Partner organizations">
-                <a href="https://www.ets.org/research.html" class="site-partner-logo site-partner-logo--primary" target="_blank" rel="noopener noreferrer">
-                    <img src="logos/ETS_Research_Institute.png" alt="ETS Research Institute" width="320" height="70" loading="lazy">
-                </a>
-                <a href="https://www.wested.org/" class="site-partner-logo site-partner-logo--sub" target="_blank" rel="noopener noreferrer">
-                    <img src="logos/logo-wested.png" alt="WestEd" width="140" height="32" loading="lazy">
-                </a>
+    <aside class="partners" aria-label="Partner organizations">
+        <div class="wrap">
+            <p>Project partners</p>
+            <a href="https://www.ets.org/research.html" target="_blank" rel="noopener noreferrer"><img src="logos/ETS_Research_Institute.png" alt="ETS Research Institute" width="2082" height="1091" style="height:64px" loading="lazy"></a>
+            <a href="https://www.wested.org/" target="_blank" rel="noopener noreferrer"><img src="logos/logo-wested.png" alt="WestEd" width="1000" height="163" style="height:28px" loading="lazy"></a>
+        </div>
+    </aside>
+
+    <footer class="foot">
+        <div class="wrap">
+            <div class="foot__cta">
+                <h2>Get in touch</h2>
+                <div>
+                    <p>Questions or feedback about the mappings? Contact the project team.</p>
+                    <a href="contact.html" class="btn btn--primary">Contact</a>
+                </div>
             </div>
-            <p class="site-footer-note">STEM–Math Connections Explorer</p>
-            <p class="site-footer-license">Hero images: <a href="https://www.123rf.com/license/standard/" class="site-footer-link" target="_blank" rel="noopener noreferrer">123RF Standard License</a></p>
+            <div class="foot__cols">
+                <div>
+                    <h3>Mappings</h3>
+                    <ul>
+                        <li><a href="cs.html">Computer Science</a></li>
+                        <li><a href="meche/index.html">Mechanical Engineering</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h3>Using the maps</h3>
+                    <ul>
+                        <li><a href="how-to-use.html" aria-current="page">How to Use</a></li>
+                        <li><a href="methods.html">Methods</a></li>
+                        <li><a href="sources.html">Source materials</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h3>Project</h3>
+                    <ul>
+                        <li><a href="about.html">About</a></li>
+                        <li><a href="team.html">Team</a></li>
+                        <li><a href="dissemination.html">Dissemination</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="foot__note">
+                <p>STEM–Math Connections Explorer</p>
+                <p>Hero images: <a href="https://www.123rf.com/license/standard/" target="_blank" rel="noopener noreferrer">123RF Standard License</a></p>
+            </div>
         </div>
     </footer>
 
-    <script src="theme-toggle.js"></script>
+    <script src="site.js"></script>
 </body>
 </html>
