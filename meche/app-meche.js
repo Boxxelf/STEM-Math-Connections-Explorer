@@ -863,7 +863,7 @@ document.addEventListener('DOMContentLoaded', () => {
             // Calculus I - Derivatives
             9: { // Motivating the need for the derivative and introducing the derivative concept -> Der1
                 topicCode: 'Der1',
-                topicName: 'Introduction to derivatives',
+                topicName: 'The derivative as a limit',
                 course: 'Calculus I',
                 coreIdea: 'Derivatives'
             },
@@ -1362,8 +1362,14 @@ document.addEventListener('DOMContentLoaded', () => {
                     .text(topicName)
                     .on('click', (event) => {
                         event.stopPropagation();
-                        toggleCSTopicSelection(category, topicName, topicButton);
+                        if (hasConnection) {
+                            toggleCSTopicSelection(category, topicName, topicButton);
+                        }
                     });
+
+                if (!hasConnection) {
+                    topicButton.property('disabled', true);
+                }
             });
 
             // Handle select all checkbox
@@ -1410,7 +1416,7 @@ document.addEventListener('DOMContentLoaded', () => {
         }
 
         // Update select all checkbox state
-        const totalTopics = d3.selectAll(`.cs-topic-button[data-category="${category}"]`).size();
+        const totalTopics = d3.selectAll(`.cs-topic-button[data-category="${category}"]:not([disabled])`).size();
         updateSelectAllCheckbox(category, totalTopics);
 
         updateCsSelectionSummary();
