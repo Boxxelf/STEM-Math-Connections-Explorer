@@ -17,6 +17,7 @@
     --calc-ii-tint: #d8e6d0;
     --gray-node: #94a3b8;
     --node-edge: #ffffff;
+    --chevron: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8' fill='none' stroke='%231a212b' stroke-width='1.5'%3E%3Cpath d='M1 1.5l5 5 5-5'/%3E%3C/svg%3E");
 }
 
 html.theme-dark {
@@ -35,6 +36,7 @@ html.theme-dark {
     --calc-ii-tint: #1f4438;
     --gray-node: #6b7280;
     --node-edge: #222b37;
+    --chevron: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8' fill='none' stroke='%23f2e9d8' stroke-width='1.5'%3E%3Cpath d='M1 1.5l5 5 5-5'/%3E%3C/svg%3E");
 }
 
 html,
@@ -313,10 +315,12 @@ html.theme-dark .sidebar-section h3 {
 }
 
 #calc-sort-mode {
-    padding: 8px;
+    appearance: none;
+    -webkit-appearance: none;
+    padding: 8px 36px 8px 12px;
     border: 1px solid var(--line);
     border-radius: 0;
-    background: var(--bg);
+    background: var(--bg) var(--chevron) right 14px center / 12px 8px no-repeat;
     color: var(--text);
 }
 
@@ -389,7 +393,8 @@ html.theme-dark .node.incoming .node-circle {
 
 .calc-topic-row.active {
     background: var(--hover);
-    box-shadow: 0 0 0 1px var(--accent);
+    /* Inset, so the scrolling list does not clip the top and left edges. */
+    box-shadow: inset 0 0 0 1px var(--accent);
 }
 
 .calc-pill {
